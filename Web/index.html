@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-area">
+    <div class="side-panel left-panel">
+    </div>
+    <div class="game-layout">
+        <div class="top-panel">
+            <h2>BOT🤖</h2>
+            <p id="bot-color">Loading...</p>
+        </div>
+        <div class="board" id="chessboard">
+        </div>
+        <div class="bottom-panel">
+            <span>
+                <div class="resign">
+                    <button id="resign">Resign</button>
+                </div>
+            </span>
+            <span>
+                <h2>PLAYER👤</h2>
+                <p id="player-color">Loading...</p>
+            </span>
+        </div>
+    </div>
+    <div class="side-panel right-panel">
+        <div class="move_list">
+            <h2>Moves</h2>
+            <ul id="moves"></ul>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
