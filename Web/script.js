@@ -59,7 +59,7 @@ function updateBoard(board, moveStart, moveEnd) {
     console.log(update);
 }
 
-function IMISSHER(data) {
+function handleGameResult(data) {
     if (data.result === 'continue') {
         return false;
     } else if (data.result === 'checkmate') {
@@ -137,7 +137,7 @@ sendToPython({ action: "start" })
 .then(data => {
     console.log(data);
     if (data.error === "overload") {
-        alert("Stop begging it")
+        alert("Server is busy, refresh and try again")
         return;
     }
     if (data.player_white === false) {
@@ -193,7 +193,7 @@ squares.forEach(function(square) {
                         moveStart = null;
                         moveEnd = null;
                         computermove = true;
-                        let stop = IMISSHER(data)
+                        let stop = handleGameResult(data)
                         if (stop) {
                             return;
                         }
@@ -208,7 +208,7 @@ squares.forEach(function(square) {
                                 moveEnd = null;
                                 computermove = false;
                                 setTimeout(() => {
-                                    IMISSHER(data);
+                                    handleGameResult(data);
                                 }, 500);
                             });
                         } else {
@@ -231,7 +231,7 @@ squares.forEach(function(square) {
             }
         } else {
             if (resign) {
-                alert("you literally resigned, refresh");
+                alert("You have resigned, refresh to start again");
             } else if (gameOver) {
                 alert("The game is over. Please refresh the page to start a new game.");
             } else {

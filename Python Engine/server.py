@@ -18,7 +18,6 @@ running = False
 @app.route('/start', methods=['POST'])
 def start():
     global running
-    print("THIS IS RUNNING")
     data = request.get_json()
     if data.get('action') == 'start' and not running:
         running = True
@@ -125,7 +124,7 @@ def start():
         else: 
             data['result'] = 'continue'
     else:
-        print("Someones begging it")
+        print("Request rejected, server is busy/idk")
         data = {
             'error': "overload"
         }

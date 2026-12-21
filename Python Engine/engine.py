@@ -84,7 +84,7 @@ def capture_value(move):
   if move.capture == ".":
     return 0
   elif move.capture.upper() == "K":
-    print("Bro why is this line even running, engine.py line 85")
+    print("Warning - unexpected king capture (this should not be possible)")
     return 0
   else:
     return -PIECE_VALUES[move.capture.upper()]
